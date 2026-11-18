@@ -61,7 +61,7 @@
 	"homepage": "https://github.com/ljharb/purl#readme",
 	"dependencies": {
 		"npm-package-arg": "^13.0.2",
-		"pargs": "^1.7.0",
+		"pargs": "^1.8.1",
 		"validate-npm-package-name": "^7.0.2"
 	},
 	"devDependencies": {
