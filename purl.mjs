@@ -10,20 +10,19 @@ const TYPE_REGEX = /^[a-z][a-z0-9.+-]*$/;
 
 // Characters that must be percent-encoded in different contexts per ECMA-427
 // Note: @ must be encoded in namespace/name segments since it's a PURL delimiter
-const ENCODE_COMPONENT = /[^a-zA-Z0-9._~!$&'()*+,;=:@/-]/g;
-const ENCODE_SEGMENT = /[^a-zA-Z0-9._~!$&'()*+,;=:-]/g;
+// The `u` flag matches whole code points, so astral characters are not split into surrogate halves
+const ENCODE_COMPONENT = /[^a-zA-Z0-9._~!$&'()*+,;=:@/-]/gu;
+const ENCODE_SEGMENT = /[^a-zA-Z0-9._~!$&'()*+,;=:-]/gu;
 
 /**
- * Percent-encode a string for use in PURL components.
+ * Percent-encode a string for use in PURL components, as UTF-8 bytes.
  * @param {string} str - String to encode
  * @param {RegExp} pattern - Pattern matching characters to encode
  * @returns {string} Encoded string
  */
 function percentEncode(str, pattern) {
-	return str.replace(pattern, (char) => {
-		const hex = char.charCodeAt(0).toString(16).toUpperCase();
-		return `%${hex.padStart(2, '0')}`;
-	});
+	// every character the patterns match is one `encodeURIComponent` encodes
+	return str.replace(pattern, encodeURIComponent);
 }
 
 /**

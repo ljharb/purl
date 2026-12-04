@@ -124,6 +124,23 @@ test('PURL class', (t) => {
 		st.end();
 	});
 
+	t.test('toString percent-encodes non-ASCII characters as UTF-8', (st) => {
+		st.equal(`${new PURL('pkg:generic/caf%C3%A9')}`, 'pkg:generic/caf%C3%A9', 'two-byte character round-trips');
+		st.equal(`${new PURL('pkg:generic/駱駝道@1')}`, 'pkg:generic/%E9%A7%B1%E9%A7%9D%E9%81%93@1', 'three-byte characters');
+		st.equal(`${new PURL('pkg:generic/x@1?a=😀#😀')}`, 'pkg:generic/x@1?a=%F0%9F%98%80#%F0%9F%98%80', 'astral characters in qualifiers and subpath');
+		st.equal(
+			`${new PURL({
+				name: 'é',
+				namespace: 'ü',
+				type: 'generic',
+				version: 'ß',
+			})}`,
+			'pkg:generic/%C3%BC/%C3%A9@%C3%9F',
+			'namespace, name, and version from components',
+		);
+		st.end();
+	});
+
 	t.test('toString with qualifiers sorted', (st) => {
 		const purl = new PURL({
 			name: 'foo',
