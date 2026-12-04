@@ -212,6 +212,7 @@ test('types module - requiresNamespace', (t) => {
 	t.ok(requiresNamespace('vscode-extension'), 'vscode-extension requires namespace');
 	t.ok(requiresNamespace('virtual'), 'virtual requires namespace');
 	t.ok(requiresNamespace('spack'), 'spack requires namespace');
+	t.ok(requiresNamespace('nix'), 'nix requires namespace');
 
 	t.notOk(requiresNamespace('npm'), 'npm does not require namespace');
 	t.notOk(requiresNamespace('gem'), 'gem does not require namespace');
@@ -481,8 +482,8 @@ test('types module - checkNamespace', (t) => {
 });
 
 test('types module - comprehensive type coverage', (t) => {
-	// Verify all 49 known types are properly configured
-	t.equal(knownTypes.length, 49, 'exactly 49 known types');
+	// Verify all 50 known types are properly configured
+	t.equal(knownTypes.length, 50, 'exactly 50 known types');
 
 	const expectedTypes = [
 		'alpm',
@@ -518,6 +519,7 @@ test('types module - comprehensive type coverage', (t) => {
 		'luarocks',
 		'maven',
 		'mlflow',
+		'nix',
 		'npm',
 		'nuget',
 		'oci',

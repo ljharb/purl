@@ -198,6 +198,8 @@ const namers = {
 	maven: ownerAndName(':'),
 	// `models:/<name>/<version>`
 	mlflow: nameOnly,
+	// the attribute path, as in `nix-env -iA nixpkgs.<name>`; the namespace is the origin (eg `nixpkgs`), which is not part of it
+	nix: vendorAndName,
 	npm,
 	nuget: nameOnly,
 	oci,

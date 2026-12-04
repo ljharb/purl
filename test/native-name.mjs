@@ -167,6 +167,12 @@ const cases = {
 		['pkg:mlflow/trafficsigns@10?model_uuid=36233173b22f4c89b451f1228d700d49&run_id=410a3121-2709-4f88-98dd-dba0ef056b0a', 'trafficsigns'],
 		['pkg:mlflow/someteam/creditfraud@3', TypeError],
 	],
+	nix: [
+		['pkg:nix/nixpkgs/haskellPackages._3d-graphics-examples@0.0.0.2', 'haskellPackages._3d-graphics-examples'],
+		['pkg:nix/nixpkgs/ripgrep@14.1.0?flakeref=github:NixOS%2Fnixpkgs%2Fnixos-unstable', 'ripgrep'],
+		['pkg:nix/hyprland/hyprland?flakeref=github:hyprwm%2FHyprland&system=x86_64-linux&output=out', 'hyprland'],
+		['pkg:nix/ripgrep@14.1.0', TypeError],
+	],
 	npm: [
 		['pkg:npm/lodash@4.17.21', 'lodash'],
 		['pkg:npm/%40babel/core@7.20.0', '@babel/core'],
