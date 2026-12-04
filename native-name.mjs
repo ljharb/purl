@@ -148,9 +148,13 @@ const namers = {
 	alpm: vendorAndName,
 	// Alpine `apk add <name>`
 	apk: vendorAndName,
+	// MODULE.bazel `bazel_dep(name = "<name>")`
+	bazel: nameOnly,
 	bioconductor: undefinedNamespace,
 	bitbucket: ownerSlashName,
 	bitnami: nameOnly,
+	// `brew install [tap/]formula`, eg `brew install some-org/some-tap/some-app`
+	brew: optionalPath,
 	cargo: nameOnly,
 	'chrome-extension': nameOnly,
 	clojars,
@@ -179,6 +183,8 @@ const namers = {
 	hex: ignoreNamespace,
 	homebrew: undefinedNamespace,
 	huggingface: ownerSlashName,
+	// `Pkg.add("<name>")`
+	julia: nameOnly,
 	// LuaRocks 3 namespaced rocks: `luarocks install user/name`
 	luarocks: optionalPath,
 	maven: ownerAndName(':'),
@@ -187,6 +193,10 @@ const namers = {
 	npm,
 	nuget: nameOnly,
 	oci,
+	// `opam install <name>`
+	opam: nameOnly,
+	// the application name from its `.app` file
+	otp: nameOnly,
 	pub: nameOnly,
 	pypi: nameOnly,
 	// the name is already the full dotted package id
@@ -197,8 +207,12 @@ const namers = {
 	swid: never,
 	// the full repository location, eg `github.com/apple/swift-nio`
 	swift: requiredPath,
+	// `vcpkg install <name>`
+	vcpkg: nameOnly,
 	// `publisher.name`, as in `code --install-extension ms-python.python`
 	'vscode-extension': ownerAndName('.'),
+	// the recipe's `BPN`, as in `bitbake <name>`; the namespace is the layer, which is not part of it
+	yocto: ignoreNamespace,
 };
 
 /**

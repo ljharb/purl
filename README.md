@@ -234,13 +234,13 @@ For example, a spec-conformant `pypi` PURL holds the [normalized](https://packag
 
 | Native name | Types |
 | --- | --- |
-| `name`; throws with a namespace | bitnami, cargo, chrome-extension, cocoapods, conda, cran, gem, hackage, mlflow, nuget, pub, pypi |
+| `name`; throws with a namespace | bazel, bitnami, cargo, chrome-extension, cocoapods, conda, cran, gem, hackage, julia, mlflow, nuget, opam, otp, pub, pypi, vcpkg |
 | `name`; `null` with a namespace, which has no defined meaning for these types | bioconductor, deno, homebrew |
 | `name`; throws without a namespace, which is not part of the name | alpm, apk, deb, qpkg, rpm (the vendor); cpan (the author's PAUSE id; also throws for a legacy `::` module name) |
-| `name`; an optional namespace is ignored | conan (the vendor; user/channel are qualifiers); hex (a private organization) |
+| `name`; an optional namespace is ignored | conan (the vendor; user/channel are qualifiers); hex (a private organization); yocto (the layer) |
 | `namespace/name`; throws without a namespace, or with a multi-segment one | bitbucket, composer, elm, github, huggingface |
 | `namespace/name`, or `name` without a namespace; throws with a multi-segment namespace | clojars |
-| `namespace/name`, or `name` without a namespace; the namespace may contain `/` | docker, luarocks |
+| `namespace/name`, or `name` without a namespace; the namespace may contain `/` | brew (the tap), docker, luarocks |
 | `namespace/name`; throws without a namespace; the namespace may contain `/` | golang, swift |
 | `namespace:name` (`groupId:artifactId`); throws without a namespace, or with a multi-segment one | maven |
 | `namespace.name` (`publisher.name`); throws without a namespace, or with a multi-segment one | vscode-extension |

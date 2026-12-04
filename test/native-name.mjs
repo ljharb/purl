@@ -17,6 +17,11 @@ const cases = {
 		['pkg:apk/openwrt/luci', 'luci'],
 		['pkg:apk/curl', TypeError],
 	],
+	bazel: [
+		['pkg:bazel/rules_java@7.8.0', 'rules_java'],
+		['pkg:bazel/rules_java@8.5.0#java/runfiles', 'rules_java'],
+		['pkg:bazel/bazelbuild/rules_java', TypeError],
+	],
 	bioconductor: [
 		['pkg:bioconductor/IRanges@2.28.0', 'IRanges'],
 		['pkg:bioconductor/bioc/IRanges', null],
@@ -30,6 +35,12 @@ const cases = {
 	bitnami: [
 		['pkg:bitnami/wordpress@6.2.0?distro=debian-12', 'wordpress'],
 		['pkg:bitnami/bitnami/wordpress', TypeError],
+	],
+	brew: [
+		['pkg:brew/sqlite@3.43.2', 'sqlite'],
+		['pkg:brew/postgresql%4012@12.17', 'postgresql@12'],
+		['pkg:brew/homebrew/core/sqlite@3.43.2', 'homebrew/core/sqlite'],
+		['pkg:brew/some-org/some-tap/some-app@1.2.3', 'some-org/some-tap/some-app'],
 	],
 	cargo: [
 		['pkg:cargo/rand@0.7.2', 'rand'],
@@ -137,6 +148,11 @@ const cases = {
 		['pkg:huggingface/microsoft/deberta-v3-base@559062ad13d311b87b2c455e67dcd5f1c8f65111', 'microsoft/deberta-v3-base'],
 		['pkg:huggingface/distilbert-base-uncased@043235d6088ecd3dd5fb5ca3592b6913fd516027', TypeError],
 	],
+	julia: [
+		['pkg:julia/Dates@1.9.0?uuid=ade2ca70-3891-5945-98fb-dc099432e06a', 'Dates'],
+		['pkg:julia/RegisterQD@0.3.1?uuid=ac24ea0c-1830-11e9-18d4-81f172323054', 'RegisterQD'],
+		['pkg:julia/JuliaLang/Dates', TypeError],
+	],
 	luarocks: [
 		['pkg:luarocks/luasocket@3.1.0-1', 'luasocket'],
 		['pkg:luarocks/hisham/luafilesystem@1.8.0-1', 'hisham/luafilesystem'],
@@ -170,6 +186,16 @@ const cases = {
 		['pkg:oci/debian@sha256%3A244fd47e07d10?repository_url=docker.io/library/debian&arch=amd64&tag=latest', null],
 		['pkg:oci/library/debian', TypeError],
 	],
+	opam: [
+		['pkg:opam/ocaml-base-compiler@5.2.0', 'ocaml-base-compiler'],
+		['pkg:opam/git@3.16.1', 'git'],
+		['pkg:opam/ocaml/git', TypeError],
+	],
+	otp: [
+		['pkg:otp/erts@10.6.3?platform=linux&arch=amd64', 'erts'],
+		['pkg:otp/stdlib@3.11.2', 'stdlib'],
+		['pkg:otp/erlang/stdlib', TypeError],
+	],
 	pub: [
 		['pkg:pub/flutter_bloc@8.1.0', 'flutter_bloc'],
 		['pkg:pub/dart/http', TypeError],
@@ -197,11 +223,21 @@ const cases = {
 		['pkg:swift/github.com/apple/swift-package-manager@1.7.0', 'github.com/apple/swift-package-manager'],
 		['pkg:swift/Alamofire', TypeError],
 	],
+	vcpkg: [
+		['pkg:vcpkg/bzip2@1.0.8?port_version=6', 'bzip2'],
+		['pkg:vcpkg/zlib@1.3.1?triplet=x64-linux', 'zlib'],
+		['pkg:vcpkg/microsoft/zlib', TypeError],
+	],
 	'vscode-extension': [
 		['pkg:vscode-extension/ms-python/python@2024.0.1', 'ms-python.python'],
 		['pkg:vscode-extension/golang/go@0.39.1?platform=win32-x64', 'golang.go'],
 		['pkg:vscode-extension/python', TypeError],
 		['pkg:vscode-extension/a/b/c', TypeError],
+	],
+	yocto: [
+		['pkg:yocto/core/glibc@2.35', 'glibc'],
+		['pkg:yocto/odroid-layer/emmc@1.0.0?layer_version=4e07fab', 'emmc'],
+		['pkg:yocto/glibc@2.35', 'glibc'],
 	],
 };
 
@@ -259,7 +295,6 @@ test('nativeName', (t) => {
 
 	t.test('returns null for an unknown type', (st) => {
 		st.equal(nativeName('pkg:unknowntype/foo'), null, 'unknown type');
-		st.equal(nativeName('pkg:julia/Example'), null, 'type with a purl-spec definition that purl does not know');
 		st.end();
 	});
 

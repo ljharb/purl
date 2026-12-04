@@ -197,7 +197,7 @@ test('types module - getNsRequirement', (t) => {
 	t.equal(getNsRequirement('cran'), 'prohibited', 'cran prohibits namespace');
 
 	// Types without explicit requirement
-	t.equal(getNsRequirement('cargo'), null, 'cargo has no explicit requirement');
+	t.equal(getNsRequirement('clojars'), null, 'clojars has no explicit requirement');
 
 	// Unknown type
 	t.equal(getNsRequirement('notatype'), null, 'unknown type returns null');
@@ -222,10 +222,15 @@ test('types module - prohibitsNamespace', (t) => {
 	t.ok(prohibitsNamespace('gem'), 'gem prohibits namespace');
 	t.ok(prohibitsNamespace('cran'), 'cran prohibits namespace');
 	t.ok(prohibitsNamespace('chrome-extension'), 'chrome-extension prohibits namespace');
+	t.ok(prohibitsNamespace('bazel'), 'bazel prohibits namespace');
+	t.ok(prohibitsNamespace('julia'), 'julia prohibits namespace');
+	t.ok(prohibitsNamespace('opam'), 'opam prohibits namespace');
+	t.ok(prohibitsNamespace('otp'), 'otp prohibits namespace');
+	t.ok(prohibitsNamespace('vcpkg'), 'vcpkg prohibits namespace');
 
 	t.notOk(prohibitsNamespace('npm'), 'npm does not prohibit namespace');
 	t.notOk(prohibitsNamespace('maven'), 'maven does not prohibit namespace');
-	t.notOk(prohibitsNamespace('cargo'), 'cargo does not prohibit namespace');
+	t.notOk(prohibitsNamespace('clojars'), 'clojars does not prohibit namespace');
 	t.notOk(prohibitsNamespace('notatype'), 'unknown type returns false');
 	t.end();
 });
@@ -455,9 +460,9 @@ test('types module - checkNamespace', (t) => {
 		st.equal(checkNamespace('npm', null), null, 'npm without namespace is valid');
 		st.equal(checkNamespace('npm', '@babel'), null, 'npm with namespace is valid');
 
-		// cargo has no explicit requirement (null), so both should be valid
-		st.equal(checkNamespace('cargo', null), null, 'cargo without namespace is valid');
-		st.equal(checkNamespace('cargo', 'some/ns'), null, 'cargo with namespace is valid');
+		// clojars has no explicit requirement (null), so both should be valid
+		st.equal(checkNamespace('clojars', null), null, 'clojars without namespace is valid');
+		st.equal(checkNamespace('clojars', 'some/ns'), null, 'clojars with namespace is valid');
 
 		st.end();
 	});
@@ -474,15 +479,17 @@ test('types module - checkNamespace', (t) => {
 });
 
 test('types module - comprehensive type coverage', (t) => {
-	// Verify all 40 known types are properly configured
-	t.equal(knownTypes.length, 40, 'exactly 40 known types');
+	// Verify all 47 known types are properly configured
+	t.equal(knownTypes.length, 47, 'exactly 47 known types');
 
 	const expectedTypes = [
 		'alpm',
 		'apk',
+		'bazel',
 		'bioconductor',
 		'bitbucket',
 		'bitnami',
+		'brew',
 		'cargo',
 		'chrome-extension',
 		'clojars',
@@ -505,19 +512,24 @@ test('types module - comprehensive type coverage', (t) => {
 		'hex',
 		'homebrew',
 		'huggingface',
+		'julia',
 		'luarocks',
 		'maven',
 		'mlflow',
 		'npm',
 		'nuget',
 		'oci',
+		'opam',
+		'otp',
 		'pub',
 		'pypi',
 		'qpkg',
 		'rpm',
 		'swid',
 		'swift',
+		'vcpkg',
 		'vscode-extension',
+		'yocto',
 	];
 
 	t.deepEqual(knownTypes, expectedTypes, 'all expected types present and sorted');
