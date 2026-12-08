@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v2.4.0](https://github.com/ljharb/purl/compare/v2.3.0...v2.4.0) - 2026-12-08
+
+### Commits
+
+- [New] add `bazel`, `brew`, `julia`, `opam`, `otp`, `vcpkg`, and `yocto` types [`1e81c8b`](https://github.com/ljharb/purl/commit/1e81c8bb53e9baae404176cea3736792d720a381)
+- [Fix] `toString`: percent-encode non-ASCII characters as UTF-8 [`d7c2777`](https://github.com/ljharb/purl/commit/d7c27772d135466499a0a791a3bc38ddcef9a3c1)
+- [Dev Deps] update `eslint`, ` tape` [`5235dff`](https://github.com/ljharb/purl/commit/5235dff7ad823f5e96359944c131ac43f5d0d591)
+- [Deps] update `pargs` [`1794055`](https://github.com/ljharb/purl/commit/1794055c3710dc781ee9f0ba8d726715b71a4990)
+- [Dev Deps] update `eslint` [`908f27d`](https://github.com/ljharb/purl/commit/908f27df13e78f45006775a2b3e8d96be8ae85c5)
+
 ## [v2.3.0](https://github.com/ljharb/purl/compare/v2.2.1...v2.3.0) - 2026-10-15
 
 ### Commits
