@@ -64,6 +64,29 @@ const additionalTypes = {
 		// eslint-disable-next-line camelcase -- purl-types.json uses snake_case
 		namespace_requirement: 'required',
 	},
+	// See https://github.com/package-url/purl-spec/pull/1013 (merged 2026-12-11).
+	virtual: {
+		// eslint-disable-next-line camelcase -- purl-types.json uses snake_case
+		default_registry: null,
+		description: 'Virtual packages represent abstract requirements that can be satisfied by one or more concrete packages',
+		examples: [
+			'pkg:virtual/compiler/c',
+			'pkg:virtual/compiler/c@1999',
+			'pkg:virtual/compiler/c-sharp',
+			'pkg:virtual/compiler/c-plus-plus',
+			'pkg:virtual/compiler/c-plus-plus@2014',
+			'pkg:virtual/compiler/fortran',
+			'pkg:virtual/compiler/rust',
+			'pkg:virtual/compiler/zig',
+			'pkg:virtual/interface/blas',
+			'pkg:virtual/interface/lapack',
+			'pkg:virtual/interface/mpi',
+			'pkg:virtual/interface/openmp',
+			'pkg:virtual/interface/openmp@4.5',
+		],
+		// eslint-disable-next-line camelcase -- purl-types.json uses snake_case
+		namespace_requirement: 'required',
+	},
 	// See https://github.com/package-url/purl-spec/pull/673 (merged 2026-01-29).
 	'vscode-extension': {
 		// eslint-disable-next-line camelcase -- purl-types.json uses snake_case

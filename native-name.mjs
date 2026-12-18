@@ -141,6 +141,14 @@ function git(type, namespace) {
 	return null;
 }
 
+/** @type {NativeNamer} */
+function virtual(type, namespace, name) {
+	if (namespace === null) {
+		throw invalid(type, 'a namespace (the kind of virtual package, eg `compiler` or `interface`) is required');
+	}
+	return name;
+}
+
 /** @type {Record<string, NativeNamer | null>} */
 const namers = {
 	__proto__: null,
@@ -209,6 +217,8 @@ const namers = {
 	swift: requiredPath,
 	// `vcpkg install <name>`
 	vcpkg: nameOnly,
+	// an abstract requirement, eg `mpi`, or `c-plus-plus` for a C++ compiler; the namespace is its kind (eg `compiler` or `interface`), which is not part of it
+	virtual,
 	// `publisher.name`, as in `code --install-extension ms-python.python`
 	'vscode-extension': ownerAndName('.'),
 	// the recipe's `BPN`, as in `bitbake <name>`; the namespace is the layer, which is not part of it

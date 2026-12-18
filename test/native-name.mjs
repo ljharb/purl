@@ -228,6 +228,13 @@ const cases = {
 		['pkg:vcpkg/zlib@1.3.1?triplet=x64-linux', 'zlib'],
 		['pkg:vcpkg/microsoft/zlib', TypeError],
 	],
+	virtual: [
+		['pkg:virtual/compiler/c@1999', 'c'],
+		['pkg:virtual/compiler/c-plus-plus@2014', 'c-plus-plus'],
+		['pkg:virtual/interface/mpi', 'mpi'],
+		['pkg:virtual/interface/openmp@4.5', 'openmp'],
+		['pkg:virtual/mpi', TypeError],
+	],
 	'vscode-extension': [
 		['pkg:vscode-extension/ms-python/python@2024.0.1', 'ms-python.python'],
 		['pkg:vscode-extension/golang/go@0.39.1?platform=win32-x64', 'golang.go'],
