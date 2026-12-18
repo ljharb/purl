@@ -214,6 +214,11 @@ const cases = {
 		['pkg:rpm/opensuse/NetworkManager', 'NetworkManager'],
 		['pkg:rpm/curl', TypeError],
 	],
+	spack: [
+		['pkg:spack/builtin/zlib@1.3.2', 'zlib'],
+		['pkg:spack/mynamespace/gmake@4.4.1?daghash=os2kltnpbfyz7yxpdaoxtbzocsp223q3', 'gmake'],
+		['pkg:spack/zlib@1.3.2', TypeError],
+	],
 	swid: [
 		['pkg:swid/Acme/example.com/Enterprise+Server@1.0.0?tag_id=75b8c285-fa7b-485b-b199-4745e3004d0d', null],
 		['pkg:swid/Fedora@29?tag_id=org.fedoraproject.Fedora-29', null],

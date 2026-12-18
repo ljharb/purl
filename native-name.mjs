@@ -211,6 +211,8 @@ const namers = {
 	qpkg: vendorAndName,
 	// `dnf install <name>`
 	rpm: vendorAndName,
+	// `spack install <name>`; the namespace is the package repository, eg `builtin`
+	spack: vendorAndName,
 	// identified by `tag_id`; the name is a non-unique display name
 	swid: never,
 	// the full repository location, eg `github.com/apple/swift-nio`

@@ -211,6 +211,7 @@ test('types module - requiresNamespace', (t) => {
 	t.ok(requiresNamespace('git'), 'git requires namespace');
 	t.ok(requiresNamespace('vscode-extension'), 'vscode-extension requires namespace');
 	t.ok(requiresNamespace('virtual'), 'virtual requires namespace');
+	t.ok(requiresNamespace('spack'), 'spack requires namespace');
 
 	t.notOk(requiresNamespace('npm'), 'npm does not require namespace');
 	t.notOk(requiresNamespace('gem'), 'gem does not require namespace');
@@ -480,8 +481,8 @@ test('types module - checkNamespace', (t) => {
 });
 
 test('types module - comprehensive type coverage', (t) => {
-	// Verify all 48 known types are properly configured
-	t.equal(knownTypes.length, 48, 'exactly 48 known types');
+	// Verify all 49 known types are properly configured
+	t.equal(knownTypes.length, 49, 'exactly 49 known types');
 
 	const expectedTypes = [
 		'alpm',
@@ -526,6 +527,7 @@ test('types module - comprehensive type coverage', (t) => {
 		'pypi',
 		'qpkg',
 		'rpm',
+		'spack',
 		'swid',
 		'swift',
 		'vcpkg',

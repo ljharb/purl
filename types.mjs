@@ -64,6 +64,18 @@ const additionalTypes = {
 		// eslint-disable-next-line camelcase -- purl-types.json uses snake_case
 		namespace_requirement: 'required',
 	},
+	// See https://github.com/package-url/purl-spec/pull/898 (merged 2026-12-17).
+	spack: {
+		// eslint-disable-next-line camelcase -- purl-types.json uses snake_case
+		default_registry: 'https://github.com/spack/spack-packages',
+		description: 'spack packages',
+		examples: [
+			'pkg:spack/builtin/zlib@1.3.2',
+			'pkg:spack/mynamespace/gmake@4.4.1?daghash=os2kltnpbfyz7yxpdaoxtbzocsp223q3',
+		],
+		// eslint-disable-next-line camelcase -- purl-types.json uses snake_case
+		namespace_requirement: 'required',
+	},
 	// See https://github.com/package-url/purl-spec/pull/1013 (merged 2026-12-11).
 	virtual: {
 		// eslint-disable-next-line camelcase -- purl-types.json uses snake_case
